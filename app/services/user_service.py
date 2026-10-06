@@ -1,16 +1,15 @@
 import json
 from pathlib import Path
 
-DATA_FILE = Path(__file__).parent.parent / "data" / "users.json"
-
+USER_DATA_FILE = Path(__file__).parent.parent / "data" / "users.json"
 
 def load_users():
-    with open(DATA_FILE, "r") as f:
+    with open(USER_DATA_FILE, "r") as f:
         return json.load(f)
 
 
 def save_users(users):
-    with open(DATA_FILE, "w") as f:
+    with open(USER_DATA_FILE, "w") as f:
         json.dump(users, f, indent=4)
 
 
@@ -27,7 +26,8 @@ def create_user(user):
     users = load_users()
 
     new_user = {
-        "id": len(users) + 1,
+        #"id": len(users) + 1, #bug: If a user is ever deleted, this produces duplicate IDs
+        "id": max((u["id"] for u in users), default=0) + 1,
         "name": user.name,
         "email": user.email
     }
